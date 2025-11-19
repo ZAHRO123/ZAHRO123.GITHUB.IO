@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tutorial AJAX</title>
+    <!-- Pastikan jQuery dimuat -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Tutorial AJAX dengan jQuery</h1>
+    <div id="result"></div>  <!-- Tempat untuk menampilkan hasil -->
+
+    <script>
+        // Cek apakah jQuery dimuat
+        if (typeof $ === 'undefined') {
+            console.error("jQuery tidak dimuat. Pastikan script jQuery disertakan.");
+            document.getElementById("result").innerHTML = "Error: jQuery tidak tersedia.";
+            return;
+        }
+
+        var url = "https://jsonplaceholder.typicode.com/posts";
+        var data = {
+            title: "Tutorial AJAX dengan jQuery",
+            body: "Ini adalah tutorial tentang AJAX",
+            userId: 1
+        };
+
+        // Gunakan $.ajax untuk kontrol penuh (sukses dan error)
+        $.ajax({
+            url: url,
+            type: "POST",
+            data: data,
+            success: function(response, status, xhr) {
+                console.log("Data berhasil dikirim!", response);
+                console.log("Status:", status);
+                // Tampilkan respons di halaman
+                document.getElementById("result").innerHTML = "<p>Data berhasil dikirim! ID baru: " + response.id + "</p>";
+            },
+            error: function(xhr, status, error) {
+                console.error("Error saat mengirim data:", error);
+                console.log("Status:", status);
+                // Tampilkan error di halaman
+                document.getElementById("result").innerHTML = "<p>Error: " + error + " (Status: " + xhr.status + ")</p>";
+            }
+        });
+    </script>
+</body>
+</html>

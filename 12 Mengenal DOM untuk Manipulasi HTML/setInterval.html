@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Animasi Paragraf</title>
+</head>
+<body>
+    <!-- Contoh elemen HTML -->
+    <p class="paragraf">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Laborum, amet dolores. Non voluptas ipsam tempore. Similique eveniet reiciendis architecto ad modi laborum suscipit impedit. Enim sunt autem quis perferendis illum?</p>
+    <p class="paragraf">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatem enim veniam numquam iure itaque minus illo non id repellendus, cumque rerum debitis ea culpa quisquam doloremque in doloribus atque omnis?</p>
+    <p class="paragraf">Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro officiis perferendis iste fuga esse nesciunt odit corrupti modi illo iusto! Velit odio magnam excepturi dolores numquam sit eum atque pariatur.</p>
+
+    <script>
+        var paragraf = document.getElementsByClassName("paragraf");
+        var colors = ["red", "green", "blue"];  // Array warna untuk loop
+        var index = 0;  // Counter untuk indeks paragraf
+
+        function changeColor() {
+            if (paragraf.length === 0) return;  // Jika tidak ada elemen, hentikan
+
+            // Reset semua ke hitam terlebih dahulu
+            for (var i = 0; i < paragraf.length; i++) {
+                paragraf[i].style.color = "black";
+            }
+
+            // Ubah warna paragraf saat ini
+            if (index < paragraf.length) {
+                paragraf[index].style.color = colors[index % colors.length];
+            }
+
+            // Set timeout untuk kembali ke hitam dan lanjut ke berikutnya
+            setTimeout(function() {
+                paragraf[index].style.color = "black";
+                index = (index + 1) % paragraf.length;  // Loop ke awal jika sudah habis
+                setTimeout(changeColor, 500);  // Tunggu 500ms sebelum ubah berikutnya
+            }, 500);
+        }
+
+        // Mulai animasi
+        changeColor();
+    </script>
+</body>
+</html>
